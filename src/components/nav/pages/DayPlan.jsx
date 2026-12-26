@@ -1,3 +1,4 @@
+import { VisitInfo } from "./VisitInfo";
 import { useState } from "react";
 import { dayLabel, hasStop } from "../../itinerary";
 import { imageUrl, itemKey, matchesText } from "../../guide";
@@ -18,7 +19,7 @@ export function StopPicker({ items, day, onAdd }) {
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const matches = items.filter(item =>
-    (filter === "all" || item.type === filter || (filter === "saved" && saved.has(itemKey(item)))) &&
+    (filter === "all" || (filter === "campuses" && item.visit) || item.type === filter || (filter === "saved" && saved.has(itemKey(item)))) &&
     matchesText(item, query)
   );
 
@@ -31,6 +32,7 @@ export function StopPicker({ items, day, onAdd }) {
         <option value="all">All attractions and food</option>
         <option value="saved">My bookmarks</option>
         <option value="tourist">Attractions</option>
+        <option value="campuses">Universities</option>
         <option value="food">Food</option>
       </select>
       <div className="place-list">
@@ -52,6 +54,7 @@ export function StopPicker({ items, day, onAdd }) {
 
 export default function DayPlan({ items, trip, dayIndex, setDayIndex, onMove, pending, onAdd, dismiss }) {
   const day = trip.days[dayIndex];
+  const places = day.map(stop => items.find(item => itemKey(item) === itemKey(stop)));
   return (
     <section className="hk-panel schedule">
       <div className="day-strip" role="group" aria-label="Trip days">
@@ -78,13 +81,15 @@ export default function DayPlan({ items, trip, dayIndex, setDayIndex, onMove, pe
       </div>}
       <ol className="list-unstyled mb-0">
         {day.map((stop, i) => {
-          const item = items.find(value => itemKey(value) === itemKey(stop));
+          const item = places[i];
+          const previous = places.slice(0, i).findLast(place => place?.destination);
           const name = item?.name || "Unavailable stop";
           return <li key={itemKey(stop)} className="trip-stop">
             <div className="place">
               <span className="stop-number">{i + 1}</span>
               {item ? <Place item={item} /> : <span>{name}</span>}
             </div>
+            <VisitInfo item={item} previous={previous} />
             <div className="stop-actions">
               <button className="btn btn-sm btn-outline-secondary" aria-label={"Move " + name + " up"}
                 disabled={!i} onClick={() => onMove(i, dayIndex, i - 1)}>↑</button>
@@ -102,6 +107,10 @@ export default function DayPlan({ items, trip, dayIndex, setDayIndex, onMove, pe
           </li>;
         })}
       </ol>
+      {places.some(place => place?.destination) && <p className="small text-secondary mb-0">
+        Directions open in Google Maps between attractions. Food ideas have no fixed address.
+        Check service times for your travel date.
+      </p>}
     </section>
   );
 }

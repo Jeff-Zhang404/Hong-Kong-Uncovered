@@ -78,12 +78,25 @@ class TripTests(unittest.TestCase):
             self.assertEqual(client.get("/api/trips").status_code, 422)
             self.assertEqual(client.get("/api/trips", headers={"X-Browser-Id": "bad"}).status_code, 422)
 
+    def test_optional_name_and_new_stops(self):
+        """Blank and omitted names work with both campus and food references."""
+        data = {
+            "start_date": "2027-01-02",
+            "days": [[{"type": "tourist", "id": 16}, {"type": "food", "id": 17}]],
+        }
+        trip = self.create(data)
+        self.assertEqual(trip["name"], "Hong Kong 2027-01-02")
+        update = {**data, "name": "   ", "version": 1, "start_date": "2027-02-03"}
+        result = self.client.put("/api/trips/" + trip["id"], json=update)
+        self.assertEqual(result.json()["name"], "Hong Kong 2027-02-03")
+        self.assertEqual(self.client.get("/api/trips").json()[0]["days"], data["days"])
+
     def test_validation(self):
         """Reject invalid dates, day counts, unknown keys and duplicate stops."""
         for invalid in [
-            {"name": "  "}, {"name": "X" * 81}, {"start_date": "2027-02-29"},
+            {"name": "X" * 81}, {"start_date": "2027-02-29"},
             {"days": []}, {"days": [[]] * 32}, {"days": [[RAMEN, RAMEN]]},
-            {"days": [[{"type": "tourist", "id": 11}]]},
+            {"days": [[{"type": "tourist", "id": 9999}]]},
             {"days": [[{"type": "other", "id": 1}]]},
         ]:
             with self.subTest(invalid=invalid):

@@ -1,180 +1,310 @@
 [
-    {
-        "id": 1,
-        "name": "Ichiran Ramen",
-        "images": [
-            {
-                "src": "/images/Ichiran_Ramen_1.jpg",
-                "alt": "Ichiran ramen with extra sides, including meet, egg, and black fungus"
-            },
-            {
-                "src": "/images/Ichiran_Ramen_2.jpg",
-                "alt": "Ichiran ramen with a glass of water nearby"
-            }
-        ],
-        "description": "A bowl of Ichiran Tonkotsu ramen: creamy pork-bone broth, thin noodles, sliced chashu pork, scallions, and a dollop of spicy red sauce. Spice level is adjustable; can add a soft-boiled egg or extra toppings. Import from Japan",
-        "estimatedMinCost": "100 HKD",
-        "highlyRecommended": true,
-        "classification": "Staple Food",
-        "type": "food"
-
-    },
-
-    {
-        "id": 2,
-        "name": "Chongqing Chicken Pot",
-        "images": [
-            {
-                "src": "/images/Chongqing_Chicken_Pot.jpg",
-                "alt": "Hong Kong-style Chongqing chicken pot with braised chicken chunks and onions simmering in a spicy"
-            }
-        ],
-        "description": "Hong Kong-style Chongqing chicken pot: tender chicken pieces and onions braised with dried chilis and Sichuan peppercorns in a bold, numbing-spicy sauce, served sizzling in a black claypot.",
-        "estimatedMinCost": "198 HKD",
-        "highlyRecommended": true,
-        "classification": "Staple Food",
-        "type": "food"
-    },
-
-    {
-        "id": 3,
-        "name": "Cart Noodles",
-        "images": [
-            {
-                "src": "/images/Cart_Noodles_1.jpg",
-                "alt": "Hong Kong-style cart noodles bowl with enoki mushrooms, sausage, greens, and fried garlic in clear broth"
-            }
-        ],
-        "description": "Hong Kong-style cart noodles: thin noodles hidden beneath enoki mushrooms, sausage, greens, and crispy fried garlic in a light savory broth.",
-        "estimatedMinCost": "70 HKD",
-        "highlyRecommended": false,
-        "classification": "Staple Food",
-        "type": "food"
-    },
-
-    {
-        "id": 4,
-        "name": "Hong Kong-Style Milk Tea",
-        "images":[
-            {
-                "src": "/images/milk_tea_1.jpg",
-                "alt": "Tall glass of iced Hong Kong-style milk tea with ice cubes"
-            }
-        ],
-        "description": "Chilled Hong Kong-style milk tea: strong black tea blended with creamy milk, poured over ice in a tall glass with a purple straw for a refreshing sip.",
-        "estimatedMinCost": "10 HKD",
-        "highlyRecommended": false,
-        "classification":"Beverage",
-        "type": "food"
-    },
-
-    {
-        "id": 5,
-        "name": "Coconut milk 椰汁大王",
-        "images":[
-            {
-                "src": "/images/coconut_milk_1.png",
-                "alt": "Iced coconut milk with tapioca pearls in a clear cup with a purple straw."
-            }
-        ],
-        "description": "A Hong Kong-style iced coconut milk drink with tapioca pearls in a clear cup.",
-        "estimatedMinCost": "25 HKD",
-        "highlyRecommended": true,
-        "classification":"Beverage",
-        "type": "food"
-    },
-    {
-        "id": 6,
-        "name": "Satay Beef Noodle Soup",
-        "images":[
-            {
-                "src": "/images/Satay_Beef_Noodles_1.jpg",
-                "alt": "Bowl of satay beef noodles with sliced beef in broth"
-            }
-        ],
-        "description": "Satay beef noodle soup featuring tender beef slices and springy noodles in a savory, peanut-spiced broth. Served in a modern square bowl with a spoon and chopsticks.",
-        "estimatedMinCost": "20 HKD",
-        "highlyRecommended": true,
-        "classification":"Staple Food",
-        "type": "food"
-    },
-    {
-        "id": 7,
-        "name": "Corn Rice",
-        "images": [
-            {
-                "src": "/images/corn_rice_1.jpg",
-                "alt": "Bowl of rice topped with creamy corn and diced meat"
-            }
-        ],
-        "description": "Steamed rice topped with a rich, slightly sweet creamy corn mixture and tender diced meat. Served in a black bowl as a comforting side or light meal.",
-        "estimatedMinCost": "50 HKD",
-        "highlyRecommended": false,
-        "classification":"Staple Food",
-        "type": "food"
-        
-    },
-    {
-        "id": 8,
-        "name": "Fish and Pork Siu Mai",
-        "images":[
-            {
-                "src":"/images/Siu_Mai_1.png",
-                "alt": "Four fish and pork siu mai dumplings topped with orange roe in a bamboo steamer."
-            }
-        ],
-        "description":"Hong Kong-style siu mai filled with minced fish and pork, seasoned lightly and topped with a touch of roe. Steamed until tender and juicy, often served with a soy-based dipping sauce.",
-        "estimatedMinCost": "10 HKD",
-        "highlyRecommended": true,
-        "classification":"Snack",
-        "type": "food"
-    },
-
-    {
-        "id": 9,
-        "name": "Hong Kong-style French Toast",
-        "images":[
-            {
-                "src": "/images/Hong_Kong-style_French_Toast_1.png",
-                "alt": "Thick Hong Kong-style French toast with butter and syrup, served with strawberries."
-            }
-        ],
-        "description":"Deep-fried sandwich toast stuffed with condensed milk and peanut butter, golden and crispy on the outside. Topped with a pat of butter and drizzled syrup, served with fresh strawberries and extra syrup on the side in a cozy café setting.",
-        "estimatedMinCost": "29 HKD",
-        "highlyRecommended": false,
-        "classification":"Dessert",
-        "type": "food"
-    },
-
-    {
-        "id": 10,
-        "name": "Bubble Waffle",
-        "images":[
-            {
-                "src": "/images/Bubble_Waffle_1.png",
-                "alt": "Golden egg waffle in a paper cone with condensed milk on the side."
-            }
-        ],
-        "description":"Crispy-on-the-outside, soft-on-the-inside Hong Kong-style egg waffle served in a paper cone, dusted with powdered sugar. A side of condensed milk adds sweetness, with a warm street market blur in the background.",
-        "estimatedMinCost": "30 HKD",
-        "highlyRecommended": false,
-        "classification":"Snack",
-        "type": "food"
-    },
-
-    {
-        "id": 11,
-        "name": "Bolo Yau",
-        "images": [
-            {
-                "src": "/images/Bolo_Yau_1.png",
-                "alt": "Pineapple bun with a slice of butter on a plate, tea in the background."
-            }
-        ],
-        "description": "Golden Hong Kong-style pineapple bun topped with a melting pat of butter, served on a white plate.",
-        "estimatedMinCost": "15 HKD",
-        "highlyRecommended": false,
-        "classification":"Snack",
-        "type": "food"
-    }
+  {
+    "id": 1,
+    "name": "Ichiran Ramen",
+    "images": [
+      {
+        "src": "/images/Ichiran_Ramen_1.jpg",
+        "alt": "Ichiran ramen with extra sides, including meet, egg, and black fungus"
+      },
+      {
+        "src": "/images/Ichiran_Ramen_2.jpg",
+        "alt": "Ichiran ramen with a glass of water nearby"
+      }
+    ],
+    "description": "A bowl of Ichiran Tonkotsu ramen: creamy pork-bone broth, thin noodles, sliced chashu pork, scallions, and a dollop of spicy red sauce. Spice level is adjustable; can add a soft-boiled egg or extra toppings. Import from Japan",
+    "estimatedMinCost": "100 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 2,
+    "name": "Chongqing Chicken Pot",
+    "images": [
+      {
+        "src": "/images/Chongqing_Chicken_Pot.jpg",
+        "alt": "Hong Kong-style Chongqing chicken pot with braised chicken chunks and onions simmering in a spicy"
+      }
+    ],
+    "description": "Hong Kong-style Chongqing chicken pot: tender chicken pieces and onions braised with dried chilis and Sichuan peppercorns in a bold, numbing-spicy sauce, served sizzling in a black claypot.",
+    "estimatedMinCost": "198 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 3,
+    "name": "Cart Noodles",
+    "images": [
+      {
+        "src": "/images/Cart_Noodles_1.jpg",
+        "alt": "Hong Kong-style cart noodles bowl with enoki mushrooms, sausage, greens, and fried garlic in clear broth"
+      }
+    ],
+    "description": "Hong Kong-style cart noodles: thin noodles hidden beneath enoki mushrooms, sausage, greens, and crispy fried garlic in a light savory broth.",
+    "estimatedMinCost": "70 HKD",
+    "highlyRecommended": false,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 4,
+    "name": "Hong Kong-Style Milk Tea",
+    "images": [
+      {
+        "src": "/images/milk_tea_1.jpg",
+        "alt": "Tall glass of iced Hong Kong-style milk tea with ice cubes"
+      }
+    ],
+    "description": "Chilled Hong Kong-style milk tea: strong black tea blended with creamy milk, poured over ice in a tall glass with a purple straw for a refreshing sip.",
+    "estimatedMinCost": "10 HKD",
+    "highlyRecommended": false,
+    "classification": "Beverage",
+    "type": "food"
+  },
+  {
+    "id": 5,
+    "name": "Coconut milk 椰汁大王",
+    "images": [
+      {
+        "src": "/images/coconut_milk_1.png",
+        "alt": "Iced coconut milk with tapioca pearls in a clear cup with a purple straw."
+      }
+    ],
+    "description": "A Hong Kong-style iced coconut milk drink with tapioca pearls in a clear cup.",
+    "estimatedMinCost": "25 HKD",
+    "highlyRecommended": true,
+    "classification": "Beverage",
+    "type": "food"
+  },
+  {
+    "id": 6,
+    "name": "Satay Beef Noodle Soup",
+    "images": [
+      {
+        "src": "/images/Satay_Beef_Noodles_1.jpg",
+        "alt": "Bowl of satay beef noodles with sliced beef in broth"
+      }
+    ],
+    "description": "Satay beef noodle soup featuring tender beef slices and springy noodles in a savory, peanut-spiced broth. Served in a modern square bowl with a spoon and chopsticks.",
+    "estimatedMinCost": "20 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 7,
+    "name": "Corn Rice",
+    "images": [
+      {
+        "src": "/images/corn_rice_1.jpg",
+        "alt": "Bowl of rice topped with creamy corn and diced meat"
+      }
+    ],
+    "description": "Steamed rice topped with a rich, slightly sweet creamy corn mixture and tender diced meat. Served in a black bowl as a comforting side or light meal.",
+    "estimatedMinCost": "50 HKD",
+    "highlyRecommended": false,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 8,
+    "name": "Fish and Pork Siu Mai",
+    "images": [
+      {
+        "src": "/images/Siu_Mai_1.png",
+        "alt": "Four fish and pork siu mai dumplings topped with orange roe in a bamboo steamer."
+      }
+    ],
+    "description": "Hong Kong-style siu mai filled with minced fish and pork, seasoned lightly and topped with a touch of roe. Steamed until tender and juicy, often served with a soy-based dipping sauce.",
+    "estimatedMinCost": "10 HKD",
+    "highlyRecommended": true,
+    "classification": "Snack",
+    "type": "food"
+  },
+  {
+    "id": 9,
+    "name": "Hong Kong-style French Toast",
+    "images": [
+      {
+        "src": "/images/Hong_Kong-style_French_Toast_1.png",
+        "alt": "Thick Hong Kong-style French toast with butter and syrup, served with strawberries."
+      }
+    ],
+    "description": "Deep-fried sandwich toast stuffed with condensed milk and peanut butter, golden and crispy on the outside. Topped with a pat of butter and drizzled syrup, served with fresh strawberries and extra syrup on the side in a cozy café setting.",
+    "estimatedMinCost": "29 HKD",
+    "highlyRecommended": false,
+    "classification": "Dessert",
+    "type": "food"
+  },
+  {
+    "id": 10,
+    "name": "Bubble Waffle",
+    "images": [
+      {
+        "src": "/images/Bubble_Waffle_1.png",
+        "alt": "Golden egg waffle in a paper cone with condensed milk on the side."
+      }
+    ],
+    "description": "Crispy-on-the-outside, soft-on-the-inside Hong Kong-style egg waffle served in a paper cone, dusted with powdered sugar. A side of condensed milk adds sweetness, with a warm street market blur in the background.",
+    "estimatedMinCost": "30 HKD",
+    "highlyRecommended": false,
+    "classification": "Snack",
+    "type": "food"
+  },
+  {
+    "id": 11,
+    "name": "Bolo Yau",
+    "images": [
+      {
+        "src": "/images/Bolo_Yau_1.png",
+        "alt": "Pineapple bun with a slice of butter on a plate, tea in the background."
+      }
+    ],
+    "description": "Golden Hong Kong-style pineapple bun topped with a melting pat of butter, served on a white plate.",
+    "estimatedMinCost": "15 HKD",
+    "highlyRecommended": false,
+    "classification": "Snack",
+    "type": "food"
+  },
+  {
+    "id": 12,
+    "name": "Hong Kong Egg Tart",
+    "images": [
+      {
+        "src": "/images/commons/eggtart.png",
+        "alt": "Two golden egg tarts on a plate.",
+        "credit": {
+          "title": "Two Egg Tarts CC 02 HK.jpg",
+          "author": "CCheungimm",
+          "source": "https://commons.wikimedia.org/wiki/File:Two_Egg_Tarts_CC_02_HK.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Converted to PNG for preview."
+        }
+      }
+    ],
+    "description": "A tender egg custard filling baked in a flaky pastry shell or a crumbly shortcrust. Try one warm from a local bakery.",
+    "estimatedMinCost": "10 HKD",
+    "highlyRecommended": true,
+    "classification": "Dessert",
+    "type": "food"
+  },
+  {
+    "id": 13,
+    "name": "Har Gow",
+    "images": [
+      {
+        "src": "/images/commons/hargow.jpg",
+        "alt": "Four translucent shrimp dumplings in a bamboo steamer.",
+        "credit": {
+          "title": "HK dim sum food - streamed 蝦餃 Har gow prawn dumping white flour Feb-2014 MCK.jpg",
+          "author": "Rousgmwicna",
+          "source": "https://commons.wikimedia.org/wiki/File:HK_dim_sum_food_-_streamed_%E8%9D%A6%E9%A4%83_Har_gow_prawn_dumping_white_flour_Feb-2014_MCK.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Web preview, JPEG re-encoded."
+        }
+      }
+    ],
+    "description": "Steamed shrimp dumplings with translucent wrappers, often served in a bamboo basket at dim sum.",
+    "estimatedMinCost": "35 HKD",
+    "highlyRecommended": true,
+    "classification": "Snack",
+    "type": "food"
+  },
+  {
+    "id": 14,
+    "name": "Wonton Noodles",
+    "images": [
+      {
+        "src": "/images/commons/wonton.jpg",
+        "alt": "Wontons and spring onions in a bowl of noodle soup in Wan Chai.",
+        "credit": {
+          "title": "HK Wan Chai Spring Street Wonton noodle.JPG",
+          "author": "SHOLYWOD (SHOLYWOD~commonswiki)",
+          "source": "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Spring_Street_Wonton_noodle.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "description": "Thin springy noodles and delicate wontons served in a clear broth, often with shrimp and a scattering of spring onions.",
+    "estimatedMinCost": "40 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 15,
+    "name": "Claypot Rice",
+    "images": [
+      {
+        "src": "/images/commons/claypot.jpg",
+        "alt": "A rice pot served with greens and a savoury topping.",
+        "credit": {
+          "title": "Claypot rice 1.jpg",
+          "author": "Neodymium+Nd",
+          "source": "https://commons.wikimedia.org/wiki/File:Claypot_rice_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "description": "Rice cooked in a clay pot with savoury toppings. Look for the crisp layer of rice that forms around the edges.",
+    "estimatedMinCost": "55 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 16,
+    "name": "Roast Goose",
+    "images": [
+      {
+        "src": "/images/commons/goose.jpg",
+        "alt": "Roast geese hanging in a Temple Street stall.",
+        "credit": {
+          "title": "Roast goose on Temple St. (7943666408).jpg",
+          "author": "shankar s.",
+          "source": "https://commons.wikimedia.org/wiki/File:Roast_goose_on_Temple_St._(7943666408).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Resized and re-encoded for web preview.",
+          "original": "https://flickr.com/photos/77742560@N06/7943666408"
+        }
+      }
+    ],
+    "description": "Cantonese roast goose has crisp skin and rich meat. Try a portion over rice with a little plum sauce.",
+    "estimatedMinCost": "65 HKD",
+    "highlyRecommended": true,
+    "classification": "Staple Food",
+    "type": "food"
+  },
+  {
+    "id": 17,
+    "name": "Curry Fish Balls",
+    "images": [
+      {
+        "src": "/images/commons/fishball.jpg",
+        "alt": "Curry fish balls served over cart noodles.",
+        "credit": {
+          "title": "Curry Fishball.JPG",
+          "author": "Silvermetals",
+          "source": "https://commons.wikimedia.org/wiki/File:Curry_Fishball.JPG",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "description": "Bouncy fish balls in curry sauce, served as a street snack or as a topping for cart noodles.",
+    "estimatedMinCost": "15 HKD",
+    "highlyRecommended": true,
+    "classification": "Snack",
+    "type": "food"
+  }
 ]

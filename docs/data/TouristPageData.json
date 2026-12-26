@@ -1,224 +1,584 @@
 [
-{
-  "id": 1,
-  "name": "Avenue of Stars",
-  "images": [
-    {
-      "src": "/images/Avenue_of_Stars_1.png",
-      "alt": "The entrance plaza of the Avenue of Stars with a large map display"
-    },
-    {
-      "src": "/images/Avenue_of_Stars_2.jpg",
-      "alt": "Aerial view of Victoria Harbour and the promenade from an elevated vantage point"
-    },
-    {
-      "src": "/images/Avenue_of_Stars_3.png",
-      "alt": "Walkway and viewing platform along the Avenue of Stars, lined with tourists"
-    },
-    {
-      "src": "/images/Avenue_of_Stars_4.png",
-      "alt": "Palm trees and crowds at dusk on the Avenue of Stars overlooking the harbour"
-    },
-    {
-      "src": "/images/Avenue_of_Stars_5.png",
-      "alt": "Nighttime skyline of Victoria Harbour seen from the Avenue of Stars"
-    }
-  ],
-  "region": "Kowloon",
-  "interests": ["Photography", "Entertainment", "Commercial"],
-  "highlights": ["Star Ferry Pier", "K11 Art Mall", "Harbour City"],
-  "description": "The Avenue of Stars runs along the Victoria Harbour waterfront and offers one of the best vantage points for capturing Hong Kong's skyline and nightly light show. Whether you visit in daylight or after dark, you'll experience stunning views of the city across the water.",
-  "highlyRecommended": true,
-  "type": "tourist"
-},
-
-{
-  "id": 2,
-  "name": "Victoria Peak",
-  "images": [
-    {
-      "src": "/images/the_peak_1.png",
-      "alt": "View of Victoria Peak tram station and surrounding plaza"
-    },
-    {
-      "src": "/images/the_peak_2.png",
-      "alt": "Panoramic vista of Hong Kong Island and Victoria Harbour from the Peak"
-    },
-    {
-      "src": "/images/the_peak_3.png",
-      "alt": "The Peak tram winding up the hillside past lush greenery"
-    }
-  ],
-  "region": "Hong Kong Island",
-  "interests": ["Photography"],
-  "highlights": ["Peak Tram", "Panoramic Vista"],
-  "description": "Victoria Peak offers the most sweeping views over Hong Kong Island and Victoria Harbour. A ride on the historic Peak Tram transports you up steep slopes to a spectacular vantage point—ideal for photographers and first-time visitors alike.",
-  "highlyRecommended": true,
-  "type": "tourist"
-},
-
-{
-  "id": 3,
-  "name": "Central Harbourfront",
-  "images": [
-    {
-      "src": "/images/Central_dusk.jpg",
-      "alt": "Central's heritage façades glowing in dusk light"
-    },
-    {
+  {
+    "id": 1,
+    "name": "Avenue of Stars",
+    "images": [
+      {
+        "src": "/images/Avenue_of_Stars_1.png",
+        "alt": "The entrance plaza of the Avenue of Stars with a large map display"
+      },
+      {
+        "src": "/images/Avenue_of_Stars_2.jpg",
+        "alt": "Aerial view of Victoria Harbour and the promenade from an elevated vantage point"
+      },
+      {
+        "src": "/images/Avenue_of_Stars_3.png",
+        "alt": "Walkway and viewing platform along the Avenue of Stars, lined with tourists"
+      },
+      {
+        "src": "/images/Avenue_of_Stars_4.png",
+        "alt": "Palm trees and crowds at dusk on the Avenue of Stars overlooking the harbour"
+      },
+      {
+        "src": "/images/Avenue_of_Stars_5.png",
+        "alt": "Nighttime skyline of Victoria Harbour seen from the Avenue of Stars"
+      }
+    ],
+    "region": "Kowloon",
+    "interests": [
+      "Photography",
+      "Entertainment",
+      "Commercial"
+    ],
+    "highlights": [
+      "Star Ferry Pier",
+      "K11 Art Mall",
+      "Harbour City"
+    ],
+    "description": "The Avenue of Stars runs along the Victoria Harbour waterfront and offers one of the best vantage points for capturing Hong Kong's skyline and nightly light show. Whether you visit in daylight or after dark, you'll experience stunning views of the city across the water.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Avenue of Stars, Tsim Sha Tsui, Hong Kong",
+    "transit": "Walk from East Tsim Sha Tsui MTR toward the waterfront."
+  },
+  {
+    "id": 2,
+    "name": "Victoria Peak",
+    "images": [
+      {
+        "src": "/images/the_peak_1.png",
+        "alt": "View of Victoria Peak tram station and surrounding plaza"
+      },
+      {
+        "src": "/images/the_peak_2.png",
+        "alt": "Panoramic vista of Hong Kong Island and Victoria Harbour from the Peak"
+      },
+      {
+        "src": "/images/the_peak_3.png",
+        "alt": "The Peak tram winding up the hillside past lush greenery"
+      }
+    ],
+    "region": "Hong Kong Island",
+    "interests": [
+      "Photography"
+    ],
+    "highlights": [
+      "Peak Tram",
+      "Panoramic Vista"
+    ],
+    "description": "Victoria Peak offers the most sweeping views over Hong Kong Island and Victoria Harbour. A ride on the historic Peak Tram transports you up steep slopes to a spectacular vantage point—ideal for photographers and first-time visitors alike.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "The Peak Tower, Victoria Peak, Hong Kong",
+    "transit": "Citybus 15 runs from Central to The Peak."
+  },
+  {
+    "id": 3,
+    "name": "Central Harbourfront",
+    "images": [
+      {
+        "src": "/images/Central_dusk.jpg",
+        "alt": "Central's heritage façades glowing in dusk light"
+      },
+      {
         "src": "/images/central_1.jpg",
         "alt": "Central's buildings and road in the evening."
-    },
-    {
-      "src": "/images/central_2.jpg",
-      "alt": "Visitors posing in front of the 'I LOVE 852' sign beside the Ferris wheel"
-    }
-  ],
-  "region": "Hong Kong Island",
-  "interests": ["Photography", "Entertainment", "Commercial"],
-  "highlights": ["Hong Kong Observation Wheel", "Harbourfront Promenade Shopping"],
-  "description": "Central Harbourfront features the iconic Hong Kong Observation Wheel and a bustling promenade of shops and eateries. It's a perfect spot to snap panoramic city views by day or enjoy the wheel's colorful lights after sunset.",
-  "highlyRecommended": true,
-  "type": "tourist"
-},
-
-{
-  "id": 4,
-  "name": "Disney Land",
-  "images": [
-    {
-      "src": "/images/disney_1.png",
-      "alt": "A boy stands in the front of Disyney special railway"
-    },
-    {
+      },
+      {
+        "src": "/images/central_2.jpg",
+        "alt": "Visitors posing in front of the 'I LOVE 852' sign beside the Ferris wheel"
+      }
+    ],
+    "region": "Hong Kong Island",
+    "interests": [
+      "Photography",
+      "Entertainment",
+      "Commercial"
+    ],
+    "highlights": [
+      "Hong Kong Observation Wheel",
+      "Harbourfront Promenade Shopping"
+    ],
+    "description": "Central Harbourfront features the iconic Hong Kong Observation Wheel and a bustling promenade of shops and eateries. It's a perfect spot to snap panoramic city views by day or enjoy the wheel's colorful lights after sunset.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Central Harbourfront Event Space, Hong Kong",
+    "transit": "Walk from Hong Kong MTR toward the Central ferry piers."
+  },
+  {
+    "id": 4,
+    "name": "Hong Kong Disneyland",
+    "images": [
+      {
+        "src": "/images/disney_1.png",
+        "alt": "A boy stands in the front of Disyney special railway"
+      },
+      {
         "src": "/images/disney_2.png",
         "alt": "Disney castle in the morning with many visitors"
-    },
-    {
-      "src": "/images/disney_3.png",
-      "alt": "The interior decoration of one entertainment facility of Disney"
-    },
-    {
-      "src": "/images/disney_4.jpg",
-      "alt": "Disney castle in the evening with colorful lights"
-    }
-
-  ],
-  "region": "Others",
-  "interests": ["Entertainment"],
-  "highlights": ["Disney land"],
-  "description": "A magical theme park featuring classic Disney characters, rides and nightly castle projections",
-  "highlyRecommended": true,
-  "type": "tourist"
-},
-
-{
+      },
+      {
+        "src": "/images/disney_3.png",
+        "alt": "The interior decoration of one entertainment facility of Disney"
+      },
+      {
+        "src": "/images/disney_4.jpg",
+        "alt": "Disney castle in the evening with colorful lights"
+      }
+    ],
+    "region": "Lantau Island",
+    "interests": [
+      "Entertainment"
+    ],
+    "highlights": [
+      "Disneyland Resort"
+    ],
+    "description": "A magical theme park featuring classic Disney characters, rides and nightly castle projections",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Hong Kong Disneyland Resort, Hong Kong",
+    "transit": "Change at Sunny Bay MTR for the Disneyland Resort line."
+  },
+  {
     "id": 5,
     "name": "Wong Tai Sin",
     "images": [
-        {
-            "src": "/images/Wong_Tai_Sin_1.jpg",
-            "alt": "The temple mall of Wong Tai Sin and some stores"
-        },
-        {
-            "src": "/images/Wong_Tai_Sin_2.jpg",
-            "alt": "The inside attic corridor and pond of Wong Tai Sin"
-        },
-
-        {
-            "src": "/images/Wong_Tai_Sin_3.jpg",
-            "alt": "Attic corridor and pond of Wong Tai Sin with a focus on pond"
-        }
+      {
+        "src": "/images/Wong_Tai_Sin_1.jpg",
+        "alt": "The temple mall of Wong Tai Sin and some stores"
+      },
+      {
+        "src": "/images/Wong_Tai_Sin_2.jpg",
+        "alt": "The inside attic corridor and pond of Wong Tai Sin"
+      },
+      {
+        "src": "/images/Wong_Tai_Sin_3.jpg",
+        "alt": "Attic corridor and pond of Wong Tai Sin with a focus on pond"
+      }
     ],
     "region": "Kowloon",
-    "interests": ["Photography"],
-    "highlights": ["Temple"],
+    "interests": [
+      "Photography"
+    ],
+    "highlights": [
+      "Temple"
+    ],
     "description": "Wong Tai Sin Temple is a renowned shrine in Kowloon's Wong Tai Sin district, celebrated for its vibrant architecture and “kau chim” fortune-telling.",
     "highlyRecommended": false,
-    "type": "tourist"
-},
-
-{
+    "type": "tourist",
+    "destination": "Sik Sik Yuen Wong Tai Sin Temple, Hong Kong",
+    "transit": "Use Wong Tai Sin MTR and follow the temple signs."
+  },
+  {
     "id": 6,
     "name": "Hong Kong Park",
     "images": [
-        {
-            "src": "/images/HK_Park_1.jpg",
-            "alt": "Hong Kong Park entrance sign illuminated at night with surrounding plants"
-        },
-
-        {
-            "src": "/images/HK_Park_2.jpg",
-            "alt":"Night view of a tiled fountain and colonnade walkway inside Hong Kong Park"
-        },
-
-        {
-            "src": "/images/HK_Park_3.jpg",
-            "alt":"Curved glass railing and tiled plaza under a geometric canopy in Hong Kong Park"
-        },
-
-        {
-            "src": "/images/HK_Park_4.jpg",
-            "alt":"Small illuminated garden nook with wooden pergola and decorative lights in Hong Kong Park"
-        }
+      {
+        "src": "/images/HK_Park_1.jpg",
+        "alt": "Hong Kong Park entrance sign illuminated at night with surrounding plants"
+      },
+      {
+        "src": "/images/HK_Park_2.jpg",
+        "alt": "Night view of a tiled fountain and colonnade walkway inside Hong Kong Park"
+      },
+      {
+        "src": "/images/HK_Park_3.jpg",
+        "alt": "Curved glass railing and tiled plaza under a geometric canopy in Hong Kong Park"
+      },
+      {
+        "src": "/images/HK_Park_4.jpg",
+        "alt": "Small illuminated garden nook with wooden pergola and decorative lights in Hong Kong Park"
+      }
     ],
     "region": "Hong Kong Island",
-    "interests":["Photography"],
-    "highlights":["Night View"],
+    "interests": [
+      "Photography"
+    ],
+    "highlights": [
+      "Night View"
+    ],
     "description": "Hong Kong Park is a green oasis in Central with gardens, fountains and pavilions. It's beautifully lit at night for a peaceful city escape.",
     "highlyRecommended": false,
-    "type": "tourist"
-},
-
-{
+    "type": "tourist",
+    "destination": "Hong Kong Park, Admiralty, Hong Kong",
+    "transit": "Walk from Admiralty MTR via the Pacific Place area."
+  },
+  {
     "id": 7,
     "name": "Hong Kong Zoological and Botanical Gardens",
-    "images":[
-        {
-            "src": "/images/garden_1.jpg",
-            "alt": "The entrance of Hong Kong Zoological and Botanical Gardens with a large fountain"
-        },
-        {
-            "src": "/images/garden_2.jpg",
-            "alt": "Bronze statue of King George V standing on a stone plinth surrounded by tropical plants"
-        }
+    "images": [
+      {
+        "src": "/images/garden_1.jpg",
+        "alt": "The entrance of Hong Kong Zoological and Botanical Gardens with a large fountain"
+      },
+      {
+        "src": "/images/garden_2.jpg",
+        "alt": "Bronze statue of King George V standing on a stone plinth surrounded by tropical plants"
+      }
     ],
     "region": "Hong Kong Island",
-    "interests":["Photography"],
-    "highlights":["Plants", "Birds"],
+    "interests": [
+      "Photography"
+    ],
+    "highlights": [
+      "Plants",
+      "Birds"
+    ],
     "description": "Hong Kong Zoological and Botanical Gardens is a historic green sanctuary on Hong Kong Island (in Central), featuring themed animal enclosures, formal flower beds and shaded walkways amid mature trees.",
     "highlyRecommended": false,
-    "type": "tourist"
-},
-
-{
+    "type": "tourist",
+    "destination": "Hong Kong Zoological and Botanical Gardens, Hong Kong",
+    "transit": "Citybus 12A serves the gardens area."
+  },
+  {
     "id": 8,
-    "name": "Sweetgum Forest",
+    "name": "Tai Tong Sweet Gum Woods",
     "images": [
-        {
-            "src": "/images/maple_1.jpg",
-            "alt": "Reddish young shoots and wet leaves in front of misty green hills"
-        },
-        {
-            "src": "/images/maple_2.jpg",
-            "alt": "Straight concrete path lined with trees showing early autumn foliage"
-        },
-        {
-            "src": "/images/maple_3.jpg",
-            "alt": "Winding forest road snaking uphill between mixed green and orange trees"
-        },
-        {
-            "src": "/images/maple_4.jpg",
-            "alt": "Dense undergrowth and tree canopy framing a view of verdant hillside"
-        }
+      {
+        "src": "/images/maple_1.jpg",
+        "alt": "Reddish young shoots and wet leaves in front of misty green hills"
+      },
+      {
+        "src": "/images/maple_2.jpg",
+        "alt": "Straight concrete path lined with trees showing early autumn foliage"
+      },
+      {
+        "src": "/images/maple_3.jpg",
+        "alt": "Winding forest road snaking uphill between mixed green and orange trees"
+      },
+      {
+        "src": "/images/maple_4.jpg",
+        "alt": "Dense undergrowth and tree canopy framing a view of verdant hillside"
+      }
     ],
     "region": "The New Territories",
-    "interests":["Photography"],
-    "highlights":["Plants"],
-    "description": "Maple Grove in Yuen Long is a scenic trail area where the young shoots turn red like maple leaves, set against misty hills and winding paths—an off-beat spot for a quiet forest walk.",
+    "interests": [
+      "Photography"
+    ],
+    "highlights": [
+      "Plants"
+    ],
+    "description": "Follow the woodland trail in Tai Tong, Yuen Long. The sweet gum leaves turn shades of orange and red in the cooler months.",
     "highlyRecommended": true,
-    "type": "tourist"
-}
-
-
+    "type": "tourist",
+    "destination": "Tai Tong Sweet Gum Woods, Yuen Long, Hong Kong",
+    "transit": "Take MTR Bus K66 to Tai Tong Shan Road, then allow time for an uphill walk."
+  },
+  {
+    "id": 9,
+    "name": "Star Ferry (Tsim Sha Tsui Pier)",
+    "images": [
+      {
+        "src": "/images/commons/starboat.jpg",
+        "alt": "A double-deck ferry crossing Victoria Harbour.",
+        "credit": {
+          "title": "Star Ferry. Victoria Harbor. Hong Kong..jpg",
+          "author": "Sergei Listopad",
+          "source": "https://commons.wikimedia.org/wiki/File:Star_Ferry._Victoria_Harbor._Hong_Kong..jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      },
+      {
+        "src": "/images/commons/starferry.jpg",
+        "alt": "The waterfront pier with a ferry and the skyline across the harbour.",
+        "credit": {
+          "title": "Victoria Harbour Hong Kong and Star Ferry.JPG",
+          "author": "Clark Sui",
+          "source": "https://commons.wikimedia.org/wiki/File:Victoria_Harbour_Hong_Kong_and_Star_Ferry.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Kowloon",
+    "interests": [
+      "Heritage",
+      "Photography"
+    ],
+    "highlights": [
+      "Victoria Harbour",
+      "Central Pier 7"
+    ],
+    "description": "Board at the Tsim Sha Tsui waterfront for the short harbour crossing to Central. Watch for the changing skyline from the open sides of the ferry.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Tsim Sha Tsui Star Ferry Pier, Hong Kong",
+    "transit": "Walk from Tsim Sha Tsui MTR to the Star Ferry pier."
+  },
+  {
+    "id": 10,
+    "name": "Central Tram Ride",
+    "images": [
+      {
+        "src": "/images/commons/tram.jpg",
+        "alt": "Two double-decker trams on tracks in Central.",
+        "credit": {
+          "title": "HK trams in Central.JPG",
+          "author": "© BrokenSphere / Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:HK_trams_in_Central.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Hong Kong Island",
+    "interests": [
+      "Heritage",
+      "Photography"
+    ],
+    "highlights": [
+      "Pedder Street",
+      "Ding ding",
+      "Hong Kong Tramways"
+    ],
+    "description": "Start at Pedder Street for a westbound ride on a double-decker tram. The upper deck offers a view of the shopfronts and street markets along the way.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Pedder Street Tram Stop 70W, Central, Hong Kong",
+    "transit": "Use Central MTR exit G for the westbound Pedder Street tram stop."
+  },
+  {
+    "id": 11,
+    "name": "Tai O Fishing Village",
+    "images": [
+      {
+        "src": "/images/commons/taio.jpg",
+        "alt": "Stilt houses on both sides of a waterway in Tai O.",
+        "credit": {
+          "title": "Tai O stilt houses 01.jpg",
+          "author": "Underwaterbuffalo",
+          "source": "https://commons.wikimedia.org/wiki/File:Tai_O_stilt_houses_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Lantau Island",
+    "interests": [
+      "Heritage",
+      "Nature",
+      "Photography"
+    ],
+    "highlights": [
+      "Stilt houses",
+      "Tai O waterfront"
+    ],
+    "description": "Follow the narrow lanes past dried seafood stalls and look across the waterways at houses built on stilts. Leave time for the return bus.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Tai O Bus Terminus, Hong Kong",
+    "transit": "Take New Lantao Bus 11 from Tung Chung or 21 from Ngong Ping."
+  },
+  {
+    "id": 12,
+    "name": "Tian Tan Buddha",
+    "images": [
+      {
+        "src": "/images/commons/buddha.jpg",
+        "alt": "The seated bronze Buddha above a long staircase framed by trees.",
+        "credit": {
+          "title": "Big Buddha Lantau.JPG",
+          "author": "Seader",
+          "source": "https://commons.wikimedia.org/wiki/File:Big_Buddha_Lantau.JPG",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Lantau Island",
+    "interests": [
+      "Heritage",
+      "Nature",
+      "Photography"
+    ],
+    "highlights": [
+      "Big Buddha",
+      "Ngong Ping",
+      "Po Lin Monastery"
+    ],
+    "description": "Visit the bronze Big Buddha at Ngong Ping and look back over the Lantau hills from the steps. Po Lin Monastery is nearby.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "destination": "Tian Tan Buddha, Ngong Ping, Hong Kong",
+    "transit": "From Tung Chung MTR, take bus 23 toward Ngong Ping."
+  },
+  {
+    "id": 13,
+    "name": "The University of Hong Kong (HKU)",
+    "images": [
+      {
+        "src": "/images/commons/hku-red.jpg",
+        "alt": "Red brick arches, a clock tower and palm trees at HKU.",
+        "credit": {
+          "title": "University of Hong Kong Main Building.jpg",
+          "author": "Adon3465",
+          "source": "https://commons.wikimedia.org/wiki/File:University_of_Hong_Kong_Main_Building.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      },
+      {
+        "src": "/images/commons/hku.jpg",
+        "alt": "Monochrome view of columns, arches and trees beside the Main Building.",
+        "credit": {
+          "title": "The University of Hong Kong Main Building.JPG",
+          "author": "Damaskam",
+          "source": "https://commons.wikimedia.org/wiki/File:The_University_of_Hong_Kong_Main_Building.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Hong Kong Island",
+    "interests": [
+      "University & Campus",
+      "Heritage",
+      "Photography"
+    ],
+    "highlights": [
+      "Main Building",
+      "Bonham Road"
+    ],
+    "description": "Look for the brick arches, clock tower and courtyards of the Main Building on the hillside above Pok Fu Lam Road.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Tourist reservations are required on weekdays from 8 am to 6:30 pm. Check the visitor page before you go.",
+      "url": "https://www.hku.hk/en/campus-life/visit-hku"
+    },
+    "destination": "Main Building, The University of Hong Kong, Hong Kong",
+    "transit": "Use HKU MTR exit A2 for the campus lifts."
+  },
+  {
+    "id": 14,
+    "name": "The Hong Kong Polytechnic University (PolyU)",
+    "images": [
+      {
+        "src": "/images/commons/polyu.jpg",
+        "alt": "Curved horizontal bands on the facade of the Jockey Club Innovation Tower.",
+        "credit": {
+          "title": "HK PolyU-Jockey Club Innovation Tower-001.jpg",
+          "author": "Carl Flisch",
+          "source": "https://commons.wikimedia.org/wiki/File:HK_PolyU-Jockey_Club_Innovation_Tower-001.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Kowloon",
+    "interests": [
+      "University & Campus",
+      "Architecture",
+      "Photography"
+    ],
+    "highlights": [
+      "Jockey Club Innovation Tower",
+      "Hung Hom"
+    ],
+    "description": "Compare the sweeping lines of the Jockey Club Innovation Tower with the red-brick buildings on the Hung Hom campus.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Campus entry is controlled. Arrange a campus tour or a valid visitor pass. Building access is separate.",
+      "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/polyu-campus-tour/?sc_lang=en",
+      "accessUrl": "https://www.polyu.edu.hk/cfso/informationhub/access-to-campus-and-premises/"
+    },
+    "destination": "Hong Kong Polytechnic University, Hung Hom, Hong Kong",
+    "transit": "Follow the footbridge from Hung Hom MTR exit A1."
+  },
+  {
+    "id": 15,
+    "name": "The Chinese University of Hong Kong (CUHK)",
+    "images": [
+      {
+        "src": "/images/commons/cuhk.jpg",
+        "alt": "A blue railing alongside a lake bordered by trees at Chung Chi College.",
+        "credit": {
+          "title": "Lake Ad Excellentiam 2026.jpg",
+          "author": "Tombus20032000",
+          "source": "https://commons.wikimedia.org/wiki/File:Lake_Ad_Excellentiam_2026.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "The New Territories",
+    "interests": [
+      "University & Campus",
+      "Nature",
+      "Photography"
+    ],
+    "highlights": [
+      "Lake Ad Excellentiam",
+      "Chung Chi College"
+    ],
+    "description": "Take a quieter walk beside Lake Ad Excellentiam on the Chung Chi College campus in Sha Tin.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Bring a host QR code or register at the security counter with your HKID or passport.",
+      "url": "https://www.cuhk.edu.hk/en/university/visitors.html"
+    },
+    "destination": "University Station, Sha Tin, Hong Kong",
+    "transit": "Take the East Rail line to University MTR for Chung Chi College."
+  },
+  {
+    "id": 16,
+    "name": "Hong Kong University of Science and Technology (HKUST)",
+    "images": [
+      {
+        "src": "/images/commons/hkust-sea.jpg",
+        "alt": "Hillside campus buildings overlooking the bay, seen from above.",
+        "credit": {
+          "title": "HKUST campus view looking from above.jpg",
+          "author": "Hkust pao",
+          "source": "https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      },
+      {
+        "src": "/images/commons/hkust.jpg",
+        "alt": "A white campus building with a curved glazed facade and palm trees.",
+        "credit": {
+          "title": "HKUST Campus view.jpg",
+          "author": "Ajalice",
+          "source": "https://commons.wikimedia.org/wiki/File:HKUST_Campus_view.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "The New Territories",
+    "interests": [
+      "University & Campus",
+      "Nature",
+      "Photography"
+    ],
+    "highlights": [
+      "Clear Water Bay",
+      "Seafront campus"
+    ],
+    "description": "Take in the water and hills of Clear Water Bay from the open areas of this hillside campus. The aerial photograph shows an earlier view of the university.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Outdoor public areas are open to visitors. Follow signs for restricted buildings and teaching areas.",
+      "url": "https://cmo.hkust.edu.hk/Campus_Access"
+    },
+    "destination": "HKUST North Gate, Clear Water Bay, Hong Kong",
+    "transit": "From Diamond Hill MTR, take KMB 91 or 91M to HKUST North Gate."
+  }
 ]

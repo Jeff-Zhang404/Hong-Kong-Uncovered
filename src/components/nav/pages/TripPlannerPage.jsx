@@ -8,6 +8,8 @@ import { hasStop, moveStop } from "../../itinerary";
 import { apiMode, deleteTrip, listTrips, saveTrip } from "../../tripStore";
 import DayPlan, { StopPicker } from "./DayPlan";
 import TripForm from "./TripForm";
+import TripSuggestions from "./TripSuggestions";
+import { defaultName } from "../../planner";
 
 export default function TripPlannerPage() {
   const { tourists, foods, loading, error, retry } = useData();
@@ -16,6 +18,7 @@ export default function TripPlannerPage() {
   const [selected, setSelected] = useState("");
   const [dayIndex, setDayIndex] = useState(0);
   const [action, setAction] = useState("");
+  const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [message, setMessage] = useState("");
@@ -33,6 +36,27 @@ export default function TripPlannerPage() {
     return () => { active = false; };
   }, []);
 
+  function suggest() {
+    if (trip.days.some(day => !day.length)) {
+      setDraft(trip);
+    } else {
+      // A full itinerary is never overwritten. Offer another trip for the same dates.
+      setDraft({
+        name: defaultName(trip.start_date, trips),
+        start_date: trip.start_date,
+        days: trip.days.map(() => []),
+      });
+    }
+  }
+
+  function acceptSuggestion(plan) {
+    const firstChange = plan.days.findIndex((day, i) => day.length && !draft.days[i].length);
+    const pendingDay = pending ? plan.days.findIndex(day => hasStop(day, pending)) : -1;
+    setDraft(null);
+    save(plan, plan.id ? "Empty days updated." : "Itinerary created.",
+      pendingDay >= 0, pendingDay >= 0 ? pendingDay : firstChange);
+  }
+
   function selectTrip(id) {
     setSelected(id);
     setDayIndex(0);
@@ -45,14 +69,14 @@ export default function TripPlannerPage() {
   }
 
   // Apply server responses only after a successful write. Never switch stores on errors.
-  async function save(data, notice, clearPending = false) {
+  async function save(data, notice, clearPending = false, showDay) {
     setBusy(true);
     setMessage("");
     try {
       const result = await saveTrip(data);
       setTrips(data.id ? trips.map(value => value.id === result.id ? result : value) : [result, ...trips]);
       setSelected(result.id);
-      setDayIndex(data.id ? Math.min(dayIndex, result.days.length - 1) : 0);
+      setDayIndex(showDay ?? (data.id ? Math.min(dayIndex, result.days.length - 1) : 0));
       setAction("");
       setMessage(notice);
       if (clearPending) dismiss();
@@ -105,13 +129,15 @@ export default function TripPlannerPage() {
         <Button variant="outline-danger" onClick={() => window.location.reload()}>Reload trips</Button>
       </Alert>}
       <div role="status" className="trip-status">{busy ? "Saving…" : message}</div>
+      {draft && <TripSuggestions draft={draft} items={items} pending={pending}
+        onClose={() => setDraft(null)} onSave={acceptSuggestion} />}
       {trips && <fieldset disabled={busy || Boolean(failure)}>
         {(!trip || action === "new" || action === "edit") ? (
           <section className="hk-panel trip-start">
             <div>
               <h2 className="h4 mb-3">{action === "edit" ? "Edit trip" : "New trip"}</h2>
               {pending && <p>Choose a day for <strong>{pending.name}</strong> after saving your trip.</p>}
-              <TripForm trip={action === "edit" ? trip : null} busy={busy}
+              <TripForm trips={trips} onGenerate={setDraft} trip={action === "edit" ? trip : null} busy={busy}
                 onSave={data => save(data, data.id ? "Trip updated." : "Trip created.")}
                 onCancel={trip ? () => setAction("") : null} />
             </div>
@@ -121,10 +147,11 @@ export default function TripPlannerPage() {
           <div className="hk-panel trip-toolbar">
             <label>My trips
               <select className="form-select" aria-label="My trips" value={trip.id} onChange={e => selectTrip(e.target.value)}>
-                {trips.map(value => <option key={value.id} value={value.id}>{value.name} · {value.start_date}</option>)}
+                {trips.map(value => <option key={value.id} value={value.id}>{value.name}{!value.name.includes(value.start_date) && " · " + value.start_date}</option>)}
               </select>
             </label>
             <Button variant="hk" onClick={() => setAction("new")}>New trip</Button>
+            <Button variant="outline-danger" onClick={suggest}>Generate itinerary</Button>
             <Button variant="outline-secondary" onClick={() => setAction("edit")}>Edit trip</Button>
             <Button variant="outline-danger" onClick={() => setAction("delete")}>Delete trip</Button>
           </div>

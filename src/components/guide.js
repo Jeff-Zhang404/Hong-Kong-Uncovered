@@ -11,7 +11,10 @@ export function imageUrl(image) {
 export function matchesText(item, query) {
   const text = [item.name, item.description, item.region, item.classification,
     ...(item.interests || []), ...(item.highlights || [])].join(" ").toLowerCase();
-  return query.trim().toLowerCase().split(/\s+/).every(word => text.includes(word));
+  // A campus acronym should also match separately in searches like "HKU heritage".
+  return query.trim().toLowerCase().split(/\s+/).every(word =>
+    word === "hku" ? item.name.includes("(HKU)") : text.includes(word)
+  );
 }
 
 export const emptyFilters = {

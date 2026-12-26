@@ -3,11 +3,28 @@
 [Open the live demo](https://jeff-zhang404.github.io/Hong-Kong-Uncovered/)
 
 Hong Kong Uncovered is a React travel guide and day-by-day itinerary planner.
-Visitors can browse 8 attractions and 11 food items, bookmark favorites and
-arrange them into trips. The static site runs entirely in the browser. A local
-FastAPI service adds SQLite storage for trips.
+Visitors can explore 16 attractions, including four universities, and 17 food
+items. They can bookmark favorites, build their own itinerary or generate a
+plan to edit. The static site runs in the browser. An optional local FastAPI
+service adds SQLite storage for trips.
 
 ## Try it
+
+### Generate a campus trip
+
+1. Open **Tourist Attractions** and select **Universities (4)** to see HKU,
+   PolyU, CUHK and HKUST. Open **Show Details** for directions and visitor
+   requirements. Check the university's own visitor page before traveling.
+2. Open **Trip Planner**. Leave **Trip name** blank, choose a start date and
+   keep the default three days. Select **Generate itinerary**.
+3. Choose **University visits** to see all four campuses over three days.
+   Use **Try another** to change the order or **Save as new trip** to keep it.
+   A blank name becomes `Hong Kong YYYY-MM-DD`. The form adds `(2)`, `(3)`
+   and so on when needed.
+4. Open any day to see the transit hints. Reorder the attractions and the
+   directions will follow the new order.
+
+### Build a trip by hand
 
 1. In **Tourist Attractions**, filter by **Kowloon** and **Entertainment**.
    Save **Avenue of Stars**.
@@ -38,6 +55,33 @@ FastAPI service adds SQLite storage for trips.
 The photos and catalog are demonstration content. Prices are illustrative
 food estimates. The planner does not estimate transit costs, travel time or
 total trip expenses.
+
+## Suggestions and transport
+
+**Generate itinerary** uses local rules in the browser. It requires no AI
+service or API key. **City highlights**, **University visits** and **Nature
+& views** rank groups of connected attractions. The planner prioritizes a
+stop you just selected, campus routes for a university trip, then bookmarks.
+It adds food ideas along the way and avoids suggesting a stop twice.
+For long trips, it splits routes and leaves extra days free.
+
+Previewing a plan does not save anything. **Fill empty days** preserves every
+day with existing stops. If all days have plans, the preview offers to create
+a separate trip for the same dates.
+
+Transit hints are static. They do not check timetables, entrance restrictions
+or disruptions. The [Google Maps links](https://developers.google.com/maps/documentation/urls/get-started)
+request transit directions only when opened. Each link contains the destination
+and, where available, the preceding attraction on that day. Food suggestions
+have no fixed address. Trip names, dates and browser IDs stay out of the links.
+
+Reference pages include [HKU](https://www.hku.hk/en/campus-life/visit-hku),
+[PolyU](https://www.polyu.edu.hk/sao/student-resources-and-support-section/polyu-campus-tour/?sc_lang=en),
+[CUHK](https://www.cuhk.edu.hk/en/university/visitors.html),
+[HKUST](https://cso.hkust.edu.hk/tran/pt),
+[New Lantao Bus](https://www.nlb.com.hk/en/route/19),
+[Star Ferry](https://starferry.com.hk/en/pier) and
+[The Peak](https://www.thepeak.com.hk/en/getting-to-the-peak/transportation).
 
 ## Run the app
 
@@ -101,7 +145,8 @@ port used for local development.
 
 ## How the planner works
 
-The client sends the trip name, start date and an ordered array for each day.
+The client sends a start date and an ordered array for each day. The API
+accepts an optional name and derives one from the date if blank or omitted.
 For example, this two-day request puts an attraction and a food item on the
 first day and leaves the second day empty.
 
@@ -159,7 +204,8 @@ npm run build
 npm run preview
 ```
 
-The Node tests cover filtering, date boundaries, ordering and browser storage.
+The Node tests cover filtering, photo credits, trip names, date boundaries,
+suggestions, transit links, ordering and browser storage.
 The Python tests use temporary databases to check validation, ownership,
 restarts, conflicts, deletion and rollback.
 
@@ -176,6 +222,7 @@ publishing frontend changes. GitHub Pages does not run the Python API.
 | `src/components/SavedCompositeContext.jsx` | Browser bookmarks and cross-tab updates |
 | `src/components/nav/pages/` | Guide, bookmarks and trip planning screens |
 | `src/components/itinerary.js` | Day labels, trip length and stop movement |
+| `src/components/planner.js` | Default names, route grouping, recommendations and transit links |
 | `src/components/tripStore.js` | Browser storage and HTTP requests |
 | `backend/main.py` | FastAPI routes, input validation and SQLite transactions |
 | `tests/guide.test.mjs` and `backend/test_trips.py` | Frontend logic and API tests |
@@ -186,4 +233,10 @@ Created by Xuantao (Jeff) Zhang as a front-end and HCI project, later expanded
 with a Python trip planner.
 
 Photography by Xuantao Zhang, with contributed photos from Muze Xiang and
-Haoxuan Li. Some visual assets were generated with ChatGPT.
+Haoxuan Li. Some illustrations were generated with ChatGPT.
+
+For the 17 additional photos, follow **Wikimedia Commons photo credits** in
+the footer. Each entry links to the source and license and lists the author
+and any edits. The metadata travels with each image in the
+[attraction](public/data/TouristPageData.json) and [food](public/data/FoodPageData.json)
+catalogs. Retain the attribution and applicable license when reusing an image.

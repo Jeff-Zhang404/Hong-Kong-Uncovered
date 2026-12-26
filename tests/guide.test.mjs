@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { emptyFilters, filterGuide, invalidRange, itemKey } from "../src/components/guide.js";
 import { dayLabel, hasStop, moveStop, resizeDays } from "../src/components/itinerary.js";
+import { defaultName, directionsUrl, suggestDays, travelHint, tripStyles } from "../src/components/planner.js";
 import { deleteTrip, listTrips, saveTrip } from "../src/components/tripStore.js";
 
 const read = name => JSON.parse(readFileSync(new URL("../public/data/" + name, import.meta.url), "utf8"));
@@ -74,4 +75,82 @@ test("browser storage persists trips, rejects stale revisions and leaves bookmar
   await deleteTrip(renamed);
   assert.deepEqual(await listTrips(), []);
   assert.equal(storage.get("savedItemsComposite"), bookmarks);
+});
+
+const items = [...attractions, ...food];
+const opts = { items, days: [[], [], []], style: "highlights", variation: 0, saved: new Set() };
+
+test("campuses have visitor guidance and all new photos have reusable credits", () => {
+  const universities = filterGuide(attractions, { ...emptyFilters, interest: "University & Campus" });
+  assert.equal(universities.length, 4);
+  for (const code of ["HKU", "CUHK", "HKUST", "PolyU"]) {
+    const found = filterGuide(attractions, { ...emptyFilters, query: code });
+    assert.equal(found.length, 1);
+    assert.match(found[0].visit.url, /^https:/);
+    assert.ok(found[0].transit);
+  }
+  const commons = items.flatMap(item => item.images).filter(img => img.src.startsWith("/images/commons/"));
+  assert.equal(commons.length, 17);
+  for (const {src, credit} of commons) {
+    assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org/);
+    assert.match(credit.licenseUrl, /^https:\/\/creativecommons\.org/);
+    assert.ok(credit.author && credit.title && credit.changes);
+    assert.ok(readFileSync(new URL("../public" + src, import.meta.url)).length);
+  }
+});
+
+test("suggested names avoid collisions while editing or creating", () => {
+  const date = "2027-01-01";
+  const first = defaultName(date, []);
+  const trips = [{ id: "a", name: first }, { id: "b", name: first + " (2)" }];
+  assert.equal(defaultName(date, trips), first + " (3)");
+  assert.equal(defaultName(date, trips, "a"), first);
+});
+
+test("plans preserve manual days and never repeat or invent a stop, even for long trips", () => {
+  const known = new Set(items.map(itemKey));
+  for (const style of Object.keys(tripStyles)) {
+    for (const length of [1, 3, 7, 31]) {
+      const days = resizeDays([], length);
+      if (length > 1) days[1] = [stars, ramen];
+      const initial = structuredClone(days);
+      const result = suggestDays({ ...opts, style, days });
+      assert.deepEqual(days, initial);
+      assert.equal(result.length, length);
+      if (length > 1) assert.deepEqual(result[1], initial[1]);
+      assert.ok(result[0].length);
+      const keys = result.flat().map(itemKey);
+      assert.equal(new Set(keys).size, keys.length);
+      assert.ok(keys.every(key => known.has(key)));
+      if (length === 31) assert.deepEqual(result[30], []);
+    }
+  }
+});
+
+test("a campus trip includes all four universities and the selected stop has priority", () => {
+  const campusDays = suggestDays({ ...opts, style: "campuses", saved: new Set(["tourist:4"]) });
+  const campusKeys = campusDays.flat().map(itemKey);
+  for (const item of attractions.filter(item => item.visit)) assert.ok(campusKeys.includes(itemKey(item)));
+  assert.notDeepEqual(suggestDays(opts), suggestDays({ ...opts, variation: 1 }));
+  const saved = new Set(["tourist:16", "food:14"]);
+  const [first] = suggestDays({ ...opts, saved });
+  assert.ok(hasStop(first, {type: "tourist", id: 16}));
+  assert.ok(hasStop(first, {type: "food", id: 14}));
+  const [pinned] = suggestDays({ ...opts, saved, pending: attractions.find(item => item.id === 13) });
+  assert.ok(hasStop(pinned, {type: "tourist", id: 13}));
+});
+
+test("transit directions use the previous attraction and no personal trip data", () => {
+  for (const place of attractions) {
+    assert.ok(place.destination && place.transit);
+    assert.equal(new URL(directionsUrl(place)).searchParams.has("origin"), false);
+  }
+  const from = attractions.find(item => item.id === 12);
+  const to = attractions.find(item => item.id === 11);
+  const url = new URL(directionsUrl(to, from));
+  assert.equal(url.searchParams.get("travelmode"), "transit");
+  assert.equal(url.searchParams.get("origin"), from.destination);
+  assert.equal(url.searchParams.get("destination"), to.destination);
+  assert.match(travelHint(to, from), /21 from Ngong Ping/);
+  assert.match(travelHint(from, to), /21 from Tai O/);
 });

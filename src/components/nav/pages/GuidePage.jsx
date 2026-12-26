@@ -25,6 +25,8 @@ export default function GuidePage({ type, bookmarks = false }) {
   const items = bookmarks ? catalog.filter(item => saved.has(itemKey(item))) : catalog;
   const invalid = food && invalidRange(filters);
   const results = invalid ? [] : filterGuide(items, filters);
+  const campuses = items.filter(item => item.visit);
+  const universityOnly = filters.interest === "University & Campus";
   const title = food ? "Food" : "Tourist Attractions";
 
   function field(key) {
@@ -49,6 +51,14 @@ export default function GuidePage({ type, bookmarks = false }) {
         </div>
       ) : <>
         <div role="search" aria-label={"Filter " + title} className="hk-panel mb-4">
+          {campuses.length > 0 && <div className="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Attraction type">
+            <button type="button" className={"btn btn-sm " + (!universityOnly ? "btn-hk" : "btn-outline-secondary")}
+              aria-pressed={!universityOnly} onClick={() => setFilters(emptyFilters)}>All attractions</button>
+            <button type="button" className={"btn btn-sm " + (universityOnly ? "btn-hk" : "btn-outline-secondary")}
+              aria-pressed={universityOnly} onClick={() => setFilters({ ...emptyFilters, interest: "University & Campus" })}>
+              Universities ({campuses.length})
+            </button>
+          </div>}
           <div className="guide-fields">
             <label className="search-field">Search
               <input className="form-control" type="search" placeholder={food ? "Noodles, milk tea…" : "Victoria Peak, Kowloon…"} {...field("query")} />

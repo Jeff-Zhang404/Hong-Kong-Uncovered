@@ -1,3 +1,4 @@
+import { VisitInfo } from "./VisitInfo";
 import { useState } from "react";
 import { Button, Card, Carousel, Modal } from "react-bootstrap";
 import { Link } from "react-router-dom";
@@ -49,6 +50,15 @@ export default function GuideCard({ item }) {
           <h3 className="h5 mt-3">{category}</h3>
           <p>{item.description}</p>
           <p>{details}</p>
+          <VisitInfo item={item} />
+          {item.images.some(image => image.credit) && <p className="small mt-2">
+            Photo credits · {item.images.map(image => image.credit && (
+              <span className="me-2" key={image.src}>
+                <a href={image.credit.source}>{image.credit.author}</a>{" "}
+                (<a href={image.credit.licenseUrl}>{image.credit.license}</a>)
+              </span>
+            ))}
+          </p>}
           {item.highlights?.length > 0 && <>
             <h3 className="h6">Highlights</h3>
             <ul>{item.highlights.map(place => <li key={place}>{place}</li>)}</ul>

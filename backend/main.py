@@ -9,7 +9,7 @@ from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Query
-from pydantic import UUID4, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import UUID4, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "public" / "data"
@@ -28,9 +28,16 @@ class Trip(BaseModel):
     """The order of each day's stops is the order in which they will be visited."""
 
     model_config = ConfigDict(extra="forbid")
-    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=80)] = ""
     start_date: date
     days: list[list[Stop]] = Field(min_length=1, max_length=31)
+
+    @model_validator(mode="after")
+    def fill_name(self):
+        """Provide a date-based name for omitted, blank or whitespace-only input."""
+        if not self.name:
+            self.name = f"Hong Kong {self.start_date.isoformat()}"
+        return self
 
 
 class TripUpdate(Trip):
