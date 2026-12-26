@@ -4,8 +4,8 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import HKApp from "../HKApp";
 import HomePage from "./pages/HomePage";
 import KnowledgePage from "./pages/KnowledgePage";
-import FoodPage from "./pages/FoodPage";
-import TouristAttractionsPage from "./pages/TouristAttractionsPage";
+import GuidePage from "./pages/GuidePage";
+import TripPlannerPage from "./pages/TripPlannerPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import BookmarkPage from "./pages/BookmarkPage";
 
@@ -15,8 +15,9 @@ export default function AppRouter() {
             <Route path = "/" element={<HKApp />}>
                 <Route index   element={<HomePage />} />
                 <Route path="knowledge" element={<KnowledgePage/>}/>
-                <Route path="food"  element={<FoodPage />} />
-                <Route path = "tourist" element={<TouristAttractionsPage />} />
+                <Route path="food" element={<GuidePage key="food" type="food" />} />
+                <Route path="tourist" element={<GuidePage key="tourist" type="tourist" />} />
+                <Route path="planner" element={<TripPlannerPage />} />
                 <Route path = "bookmark" element={<BookmarkPage/>}/>
                 <Route path = "*" element={<NotFoundPage />} />
             </Route>

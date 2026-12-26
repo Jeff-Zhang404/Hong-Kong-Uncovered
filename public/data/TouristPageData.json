@@ -25,7 +25,7 @@
     }
   ],
   "region": "Kowloon",
-  "interests": ["Photography", "Entertainment", "Commerical"],
+  "interests": ["Photography", "Entertainment", "Commercial"],
   "highlights": ["Star Ferry Pier", "K11 Art Mall", "Harbour City"],
   "description": "The Avenue of Stars runs along the Victoria Harbour waterfront and offers one of the best vantage points for capturing Hong Kong's skyline and nightly light show. Whether you visit in daylight or after dark, you'll experience stunning views of the city across the water.",
   "highlyRecommended": true,
@@ -75,7 +75,7 @@
     }
   ],
   "region": "Hong Kong Island",
-  "interests": ["Photography", "Entertainment", "Commerical"],
+  "interests": ["Photography", "Entertainment", "Commercial"],
   "highlights": ["Hong Kong Observation Wheel", "Harbourfront Promenade Shopping"],
   "description": "Central Harbourfront features the iconic Hong Kong Observation Wheel and a bustling promenade of shops and eateries. It's a perfect spot to snap panoramic city views by day or enjoy the wheel's colorful lights after sunset.",
   "highlyRecommended": true,
