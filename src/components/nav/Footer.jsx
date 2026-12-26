@@ -19,7 +19,7 @@ export default function Footer() {
         <address style={{ fontStyle: 'normal', margin: 0 }}>
           <p style={{ margin: '0.25rem 0' }}>
             © 2025 Xuantao (Jeff) Zhang, UW-Madison. <br/>
-            Contact: (+1) 608-xxx-8181  Email: xzhang2733@wisc dot edu
+            Contact: (+1) 608-xxx-8181
           </p>
           <p style={{ margin: '0.25rem 0' }}>
             Photography by Xuantao Zhang, Muze Xiang and Haoxuan Li. Some illustrations were generated with ChatGPT.{" "}
