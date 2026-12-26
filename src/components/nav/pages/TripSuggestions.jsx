@@ -3,7 +3,7 @@ import { Button, Modal } from "react-bootstrap";
 import { dayLabel } from "../../itinerary";
 import { imageUrl, itemKey } from "../../guide";
 import { useSavedComposite } from "../../SavedCompositeContext";
-import { suggestDays, tripStyles } from "../../planner";
+import { campusTourDays, suggestDays, tripStyles } from "../../planner";
 import { CampusNotice } from "./VisitInfo";
 
 export default function TripSuggestions({ draft, items, pending, onSave, onClose }) {
@@ -12,6 +12,9 @@ export default function TripSuggestions({ draft, items, pending, onSave, onClose
   const [variation, setVariation] = useState(0);
   const days = suggestDays({ days: draft.days, items, saved, style, variation, pending });
   const catalog = new Map(items.map(item => [itemKey(item), item]));
+  const scheduled = new Set(days.flat().map(itemKey));
+  const campuses = items.filter(item => item.visit);
+  const visited = campuses.filter(item => scheduled.has(itemKey(item))).length;
   const changed = days.some((day, i) => day.length && !draft.days[i].length);
 
   return (
@@ -31,6 +34,11 @@ export default function TripSuggestions({ draft, items, pending, onSave, onClose
           {draft.id ? "Only empty days will change." : "This will create a new trip."} Your bookmarks help shape the route.
           Food suggestions are dishes to look for along the way. Check visiting hours before you go.
         </p>
+        {style === "campuses" && <p className="small mb-2" role="status">
+          <strong>{visited} of {campuses.length} universities</strong>
+          {visited < campuses.length && !draft.id && days.length < campusTourDays && !pending &&
+            <> · Set Days to {campusTourDays} for the full tour.</>}
+        </p>}
         {days.map((day, i) => {
           const places = day.map(stop => catalog.get(itemKey(stop))).filter(Boolean);
           const first = places[0];

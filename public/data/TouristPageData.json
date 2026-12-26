@@ -477,7 +477,6 @@
     "region": "Kowloon",
     "interests": [
       "University & Campus",
-      "Architecture",
       "Photography"
     ],
     "highlights": [
@@ -580,5 +579,154 @@
     },
     "destination": "HKUST North Gate, Clear Water Bay, Hong Kong",
     "transit": "From Diamond Hill MTR, take KMB 91 or 91M to HKUST North Gate."
+  },
+  {
+    "id": 17,
+    "name": "City University of Hong Kong (CityU)",
+    "images": [
+      {
+        "src": "/images/commons/cityu.jpg",
+        "alt": "A covered walkway curves around the central courtyard at City University of Hong Kong.",
+        "credit": {
+          "title": "City University of Hong Kong main courtyard.jpg",
+          "author": "PrzemekJaczewski",
+          "source": "https://commons.wikimedia.org/wiki/File:City_University_of_Hong_Kong_main_courtyard.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Kowloon",
+    "interests": [
+      "University & Campus",
+      "Photography"
+    ],
+    "highlights": [
+      "Main courtyard",
+      "Chinese garden",
+      "Kowloon Tong"
+    ],
+    "description": "Follow the covered walkway into the main courtyard at CityUHK. The circles in the paving lead your eye to the sculpture beside the steps. Look for the Chinese garden on your campus walk.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Independent visitors should register at least three working days ahead. Bring your visitor QR code and HKID or passport.",
+      "url": "https://www.cityu.edu.hk/visit/visit-cityu"
+    },
+    "destination": "City University of Hong Kong, 83 Tat Chee Avenue, Kowloon Tong, Hong Kong",
+    "transit": "Use Kowloon Tong MTR exit C and follow the CityU signs through Festival Walk."
+  },
+  {
+    "id": 18,
+    "name": "Hong Kong Baptist University (HKBU)",
+    "images": [
+      {
+        "src": "/images/commons/hkbu.jpg",
+        "alt": "The Hong Kong Baptist University name above the street entrance to Shaw Campus.",
+        "credit": {
+          "title": "HK Kln Tong 九龍塘 Kowloon Tong 聯合道 Junction Road 浸會大學校園 HKBU Shaw Campus 聯福道 Renfrew Road 逸夫行政樓 December 2020 SSG 05.jpg",
+          "author": "Honsoiom Yuenha 01",
+          "source": "https://commons.wikimedia.org/wiki/File:HK_Kln_Tong_%E4%B9%9D%E9%BE%8D%E5%A1%98_Kowloon_Tong_%E8%81%AF%E5%90%88%E9%81%93_Junction_Road_%E6%B5%B8%E6%9C%83%E5%A4%A7%E5%AD%B8%E6%A0%A1%E5%9C%92_HKBU_Shaw_Campus_%E8%81%AF%E7%A6%8F%E9%81%93_Renfrew_Road_%E9%80%B8%E5%A4%AB%E8%A1%8C%E6%94%BF%E6%A8%93_December_2020_SSG_05.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "Kowloon",
+    "interests": [
+      "University & Campus",
+      "Photography"
+    ],
+    "highlights": [
+      "Shaw Campus",
+      "Junction Road",
+      "Kowloon Tong"
+    ],
+    "description": "Start at the curve of the Shaw Campus facade on Junction Road. Across the road, the paths of Ho Sin Hang Campus lead uphill from the busy streets of Kowloon Tong.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Some facilities are reserved for university members and their guests. Follow access signs at each building.",
+      "url": "https://www.hkbu.edu.hk/en/quick-links/campus-map.html",
+      "accessUrl": "https://eo.hkbu.edu.hk/eo-services/services-facilities/Campus-Information.html"
+    },
+    "destination": "Shaw Campus, Hong Kong Baptist University, Kowloon Tong, Hong Kong",
+    "transit": "From Kowloon Tong MTR exit A2, walk via Waterloo Road to Junction Road. Minibus 29A also serves Shaw Campus from the station."
+  },
+  {
+    "id": 19,
+    "name": "Lingnan University (LU)",
+    "images": [
+      {
+        "src": "/images/commons/lingnan.jpg",
+        "alt": "The stone entrance and red circular emblem of Lingnan University in Tuen Mun.",
+        "credit": {
+          "title": "Lingnan University Entrance 201311.jpg",
+          "author": "Wing1990hk",
+          "source": "https://commons.wikimedia.org/wiki/File:Lingnan_University_Entrance_201311.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "The New Territories",
+    "interests": [
+      "University & Campus",
+      "Photography"
+    ],
+    "highlights": [
+      "Main entrance",
+      "Wing On Plaza",
+      "Tuen Mun"
+    ],
+    "description": "Find the red university emblem beside the stone gateway at the Tuen Mun campus. If your visit includes Wing On Plaza, look up the steps toward the green hills beyond the buildings.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Confirm access with your host before visiting. The library has separate entry requirements.",
+      "url": "https://www.ln.edu.hk/about-lu/getting-to-lingnan",
+      "accessUrl": "https://www.library.ln.edu.hk/index.php/en/help/visit"
+    },
+    "destination": "Lingnan University, 8 Castle Peak Road, Tuen Mun, Hong Kong",
+    "transit": "Take the Tuen Ma line to Siu Hong. The Tuen Mun campus is about a 10-minute walk from exit F."
+  },
+  {
+    "id": 20,
+    "name": "The Education University of Hong Kong (EdUHK)",
+    "images": [
+      {
+        "src": "/images/commons/eduhk.jpg",
+        "alt": "The bilingual university sign and curved white facade at the Tai Po entrance plaza.",
+        "credit": {
+          "title": "EdUHK Campus View.jpg",
+          "author": "The Education University of Hong Kong",
+          "source": "https://commons.wikimedia.org/wiki/File:EdUHK_Campus_View.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Resized and re-encoded for web preview."
+        }
+      }
+    ],
+    "region": "The New Territories",
+    "interests": [
+      "University & Campus",
+      "Photography"
+    ],
+    "highlights": [
+      "Entrance Plaza",
+      "Tai Po campus"
+    ],
+    "description": "At the Tai Po campus, the curved white facade wraps around Entrance Plaza. Start at the bilingual sign and use the campus route finder to plan a walk between the teaching buildings.",
+    "highlyRecommended": true,
+    "type": "tourist",
+    "visit": {
+      "note": "Check entry arrangements before visiting Tai Po. Groups can request a campus visit through the university.",
+      "url": "https://www.eduhk.hk/en/visitors"
+    },
+    "destination": "The Education University of Hong Kong, 10 Lo Ping Road, Tai Po, Hong Kong",
+    "transit": "At Tai Po Market MTR, take a KMB 74K bus that serves the EdUHK campus."
   }
 ]

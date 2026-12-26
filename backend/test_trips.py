@@ -82,7 +82,11 @@ class TripTests(unittest.TestCase):
         """Blank and omitted names work with both campus and food references."""
         data = {
             "start_date": "2027-01-02",
-            "days": [[{"type": "tourist", "id": 16}, {"type": "food", "id": 17}]],
+            "days": [
+                [{"type": "tourist", "id": 17}, {"type": "tourist", "id": 18}],
+                [{"type": "tourist", "id": 19}, {"type": "food", "id": 17}],
+                [{"type": "tourist", "id": 20}],
+            ],
         }
         trip = self.create(data)
         self.assertEqual(trip["name"], "Hong Kong 2027-01-02")

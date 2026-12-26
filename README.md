@@ -3,7 +3,7 @@
 [Open the live demo](https://jeff-zhang404.github.io/Hong-Kong-Uncovered/)
 
 Hong Kong Uncovered is a React travel guide and day-by-day itinerary planner.
-Visitors can explore 16 attractions, including four universities, and 17 food
+Visitors can explore 20 attractions, including eight universities, and 17 food
 items. They can bookmark favorites, build their own itinerary or generate a
 plan to edit. The static site runs in the browser. An optional local FastAPI
 service adds SQLite storage for trips.
@@ -12,17 +12,24 @@ service adds SQLite storage for trips.
 
 ### Generate a campus trip
 
-1. Open **Tourist Attractions** and select **Universities (4)** to see HKU,
-   PolyU, CUHK and HKUST. Open **Show Details** for directions and visitor
-   requirements. Check the university's own visitor page before traveling.
+1. In **Tourist Attractions**, select **Universities (8)** for the
+   [eight UGC-funded universities](https://www.ugc.edu.hk/eng/ugc/site/fund_inst.html).
+   Open **Show Details** for directions and each university's visitor page.
+   Confirm access and any registration requirements before traveling.
 2. Open **Trip Planner**. Leave **Trip name** blank, choose a start date and
-   keep the default three days. Select **Generate itinerary**.
-3. Choose **University visits** to see all four campuses over three days.
+   set **Days** to **5**. Select **Generate itinerary**.
+3. Choose **University visits** to see all eight campuses over five days.
+   A shorter trip shows how many universities fit the selected dates.
    Use **Try another** to change the order or **Save as new trip** to keep it.
    A blank name becomes `Hong Kong YYYY-MM-DD`. The form adds `(2)`, `(3)`
    and so on when needed.
 4. Open any day to see the transit hints. Reorder the attractions and the
    directions will follow the new order.
+
+The default full tour pairs CityU with HKBU in Kowloon Tong, CUHK with
+EdUHK via Tai Po Market, and PolyU with Lingnan University on the Tuen Ma
+line. The other two days combine the Central tram with HKU and Wong Tai Sin
+with HKUST. Bookmarks can change the order.
 
 ### Build a trip by hand
 
@@ -79,6 +86,10 @@ Reference pages include [HKU](https://www.hku.hk/en/campus-life/visit-hku),
 [PolyU](https://www.polyu.edu.hk/sao/student-resources-and-support-section/polyu-campus-tour/?sc_lang=en),
 [CUHK](https://www.cuhk.edu.hk/en/university/visitors.html),
 [HKUST](https://cso.hkust.edu.hk/tran/pt),
+[CityU](https://www.cityu.edu.hk/visit/visit-cityu),
+[HKBU](https://www.hkbu.edu.hk/en/quick-links/campus-map.html),
+[Lingnan University](https://www.ln.edu.hk/about-lu/getting-to-lingnan),
+[EdUHK](https://www.eduhk.hk/en/visitors),
 [New Lantao Bus](https://www.nlb.com.hk/en/route/19),
 [Star Ferry](https://starferry.com.hk/en/pier) and
 [The Peak](https://www.thepeak.com.hk/en/getting-to-the-peak/transportation).
@@ -235,7 +246,7 @@ with a Python trip planner.
 Photography by Xuantao Zhang, with contributed photos from Muze Xiang and
 Haoxuan Li. Some illustrations were generated with ChatGPT.
 
-For the 17 additional photos, follow **Wikimedia Commons photo credits** in
+For the 21 additional photos, follow **Wikimedia Commons photo credits** in
 the footer. Each entry links to the source and license and lists the author
 and any edits. The metadata travels with each image in the
 [attraction](public/data/TouristPageData.json) and [food](public/data/FoodPageData.json)

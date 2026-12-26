@@ -82,15 +82,19 @@ const opts = { items, days: [[], [], []], style: "highlights", variation: 0, sav
 
 test("campuses have visitor guidance and all new photos have reusable credits", () => {
   const universities = filterGuide(attractions, { ...emptyFilters, interest: "University & Campus" });
-  assert.equal(universities.length, 4);
-  for (const code of ["HKU", "CUHK", "HKUST", "PolyU"]) {
+  assert.equal(universities.length, 8);
+  assert.equal(attractions.length, 20);
+  const polyu = universities.find(item => item.id === 14);
+  assert.equal(polyu.interests.includes("Architecture"), false);
+  assert.equal(filterGuide(attractions, { ...emptyFilters, query: "CityUHK" })[0].id, 17);
+  for (const code of ["HKU", "CUHK", "HKUST", "PolyU", "CityU", "HKBU", "LU", "EdUHK"]) {
     const found = filterGuide(attractions, { ...emptyFilters, query: code });
     assert.equal(found.length, 1);
     assert.match(found[0].visit.url, /^https:/);
     assert.ok(found[0].transit);
   }
   const commons = items.flatMap(item => item.images).filter(img => img.src.startsWith("/images/commons/"));
-  assert.equal(commons.length, 17);
+  assert.equal(commons.length, 21);
   for (const {src, credit} of commons) {
     assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org/);
     assert.match(credit.licenseUrl, /^https:\/\/creativecommons\.org/);
@@ -127,10 +131,35 @@ test("plans preserve manual days and never repeat or invent a stop, even for lon
   }
 });
 
-test("a campus trip includes all four universities and the selected stop has priority", () => {
-  const campusDays = suggestDays({ ...opts, style: "campuses", saved: new Set(["tourist:4"]) });
-  const campusKeys = campusDays.flat().map(itemKey);
-  for (const item of attractions.filter(item => item.visit)) assert.ok(campusKeys.includes(itemKey(item)));
+test("five days cover all eight campuses without repeating or splitting a pair", () => {
+  const all = attractions.filter(item => item.visit).map(itemKey).sort();
+  for (let variation = 0; variation < 5; variation++) {
+    const days = suggestDays({ ...opts, style: "campuses", days: resizeDays([], 5),
+      variation, saved: new Set(["tourist:4"]) });
+    const keys = days.flat().map(itemKey);
+    assert.deepEqual(keys.filter(key => all.includes(key)).sort(), all);
+    for (const [from, to] of [[17, 18], [15, 20], [14, 19]]) {
+      const day = days.find(stops => hasStop(stops, { type: "tourist", id: from }));
+      assert.ok(hasStop(day, { type: "tourist", id: to }));
+    }
+  }
+});
+
+test("short tours rotate through every campus, while other styles skip unrequested universities", () => {
+  const all = attractions.filter(item => item.visit);
+  const seen = new Set();
+  for (let variation = 0; variation < 5; variation++) {
+    const [day] = suggestDays({ ...opts, style: "campuses", variation, days: [[]] });
+    for (const campus of all) if (hasStop(day, campus)) seen.add(campus.id);
+  }
+  assert.equal(seen.size, 8);
+  for (const style of ["highlights", "nature"]) {
+    const stops = suggestDays({ ...opts, style, days: resizeDays([], 31) }).flat();
+    assert.ok(all.every(item => !hasStop(stops, item)));
+  }
+});
+
+test("selected stops and bookmarks have priority", () => {
   assert.notDeepEqual(suggestDays(opts), suggestDays({ ...opts, variation: 1 }));
   const saved = new Set(["tourist:16", "food:14"]);
   const [first] = suggestDays({ ...opts, saved });
@@ -153,4 +182,7 @@ test("transit directions use the previous attraction and no personal trip data",
   assert.equal(url.searchParams.get("destination"), to.destination);
   assert.match(travelHint(to, from), /21 from Ngong Ping/);
   assert.match(travelHint(from, to), /21 from Tai O/);
+  assert.match(travelHint({ id: 18 }, { id: 17 }), /Kowloon Tong/);
+  assert.match(travelHint({ id: 20 }, { id: 15 }), /74K/);
+  assert.match(travelHint({ id: 19 }, { id: 14 }), /Siu Hong/);
 });

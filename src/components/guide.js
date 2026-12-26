@@ -11,10 +11,11 @@ export function imageUrl(image) {
 export function matchesText(item, query) {
   const text = [item.name, item.description, item.region, item.classification,
     ...(item.interests || []), ...(item.highlights || [])].join(" ").toLowerCase();
-  // A campus acronym should also match separately in searches like "HKU heritage".
-  return query.trim().toLowerCase().split(/\s+/).every(word =>
-    word === "hku" ? item.name.includes("(HKU)") : text.includes(word)
-  );
+  // Keep short campus codes distinct from partial matches such as HKUST or blue.
+  return query.trim().toLowerCase().split(/\s+/).every(word => {
+    if (word === "hku" || word === "lu") return item.name.toLowerCase().endsWith("(" + word + ")");
+    return text.includes(word);
+  });
 }
 
 export const emptyFilters = {

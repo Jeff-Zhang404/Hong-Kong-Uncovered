@@ -16,7 +16,9 @@ const routes = [
   [12, 11],   // Ngong Ping to Tai O
   [5, 16],    // Wong Tai Sin to Clear Water Bay via Diamond Hill
   [10, 13],   // Central tram and HKU
-  [14, 15],   // Hung Hom to University on the East Rail line
+  [14, 19],   // PolyU to Lingnan on the Tuen Ma line
+  [15, 20],   // CUHK to Tai Po Market and the EdUHK bus
+  [17, 18],   // CityU and HKBU in Kowloon Tong
   [4],        // Disneyland
   [8],        // Tai Tong
 ];
@@ -29,9 +31,11 @@ export const tripStyles = {
 
 const priorities = {
   highlights: [1, 6, 12, 5, 10, 4, 8],
-  campuses: [14, 10, 5],
+  campuses: [17, 15, 14, 10, 5],
   nature: [12, 8, 6, 1],
 };
+
+export const campusTourDays = priorities.campuses.length;
 
 // Keep full days intact. Split longer routes only if there are more days than routes.
 export function suggestDays({ days, items, saved, style, variation, pending }) {
@@ -100,6 +104,12 @@ export function travelHint(place, previous) {
     "11-12": "Take New Lantao Bus 21 from Tai O to Ngong Ping.",
     "14-15": "Take the East Rail line from Hung Hom to University.",
     "15-14": "Take the East Rail line to Hung Hom, then follow the footbridge at exit A1.",
+    "17-18": "Walk back through Festival Walk to Kowloon Tong MTR. From exit A2, follow Waterloo Road to Junction Road for Shaw Campus.",
+    "18-17": "Return to Kowloon Tong MTR and follow the CityU signs through Festival Walk at exit C.",
+    "15-20": "Take the East Rail line from University to Tai Po Market, then a 74K bus serving EdUHK.",
+    "20-15": "Take the 74K to Tai Po Market, then the East Rail line to University.",
+    "14-19": "Take the Tuen Ma line from Hung Hom to Siu Hong, then walk from exit F to Lingnan.",
+    "19-14": "Take the Tuen Ma line from Siu Hong to Hung Hom and use the footbridge at exit A1.",
     "5-16": "Take the MTR to Diamond Hill, then KMB 91 or 91M to HKUST North Gate.",
   };
   return connections[pair] || place.transit;
